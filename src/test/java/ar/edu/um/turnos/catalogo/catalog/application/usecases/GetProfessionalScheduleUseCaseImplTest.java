@@ -49,10 +49,12 @@ class GetProfessionalScheduleUseCaseImplTest {
         when(professionalRepository.findById(201L)).thenReturn(Optional.of(professional));
         when(weeklyScheduleRepository.findEnabledByProfessionalId(201L)).thenReturn(List.of(schedule));
 
-        List<WeeklySchedule> result = useCase.getProfessionalSchedule(201L);
+        Optional<List<WeeklySchedule>> result = useCase.getProfessionalSchedule(201L);
 
-        assertThat(result).hasSize(1);
-        assertThat(result.get(0).getDayOfWeek()).isEqualTo(DayOfWeek.MONDAY);
+        assertThat(result).hasValueSatisfying(schedules -> {
+            assertThat(schedules).hasSize(1);
+            assertThat(schedules.get(0).getDayOfWeek()).isEqualTo(DayOfWeek.MONDAY);
+        });
     }
 
     @Test
@@ -61,7 +63,7 @@ class GetProfessionalScheduleUseCaseImplTest {
         Professional professional = Professional.builder().id(201L).enabled(false).build();
         when(professionalRepository.findById(201L)).thenReturn(Optional.of(professional));
 
-        List<WeeklySchedule> result = useCase.getProfessionalSchedule(201L);
+        Optional<List<WeeklySchedule>> result = useCase.getProfessionalSchedule(201L);
 
         assertThat(result).isEmpty();
         verify(weeklyScheduleRepository, never()).findEnabledByProfessionalId(201L);
@@ -72,7 +74,7 @@ class GetProfessionalScheduleUseCaseImplTest {
     void profesionalInexistenteNoDevuelveAgenda() {
         when(professionalRepository.findById(999L)).thenReturn(Optional.empty());
 
-        List<WeeklySchedule> result = useCase.getProfessionalSchedule(999L);
+        Optional<List<WeeklySchedule>> result = useCase.getProfessionalSchedule(999L);
 
         assertThat(result).isEmpty();
     }

@@ -57,6 +57,7 @@ public class ProfessionalController {
     public ResponseEntity<List<WeeklyScheduleResponse>> getSchedule(@PathVariable Long id) {
         List<WeeklyScheduleResponse> schedules = catalogService
             .getProfessionalSchedule(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Profesional no encontrado"))
             .stream()
             .map(scheduleMapper::toResponse)
             .collect(Collectors.toList());

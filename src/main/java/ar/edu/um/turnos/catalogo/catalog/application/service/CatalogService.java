@@ -41,7 +41,7 @@ public class CatalogService {
         return getProfessionalDetailUseCase.getProfessionalDetail(id);
     }
 
-    public List<WeeklySchedule> getProfessionalSchedule(Long professionalId) {
+    public Optional<List<WeeklySchedule>> getProfessionalSchedule(Long professionalId) {
         return getProfessionalScheduleUseCase.getProfessionalSchedule(professionalId);
     }
 

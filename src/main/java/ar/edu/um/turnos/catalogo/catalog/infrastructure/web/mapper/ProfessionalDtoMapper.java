@@ -25,7 +25,7 @@ public class ProfessionalDtoMapper {
             .build();
     }
 
-    public <T> PageResponse<T> toPageResponse(PageResult<Professional> result, Function<Professional, T> converter) {
+    public <S, T> PageResponse<T> toPageResponse(PageResult<S> result, Function<S, T> converter) {
         List<T> content = result.getContent().stream().map(converter).collect(Collectors.toList());
 
         int totalPages = result.getSize() == 0 ? 0 : (int) Math.ceil((double) result.getTotalElements() / result.getSize());

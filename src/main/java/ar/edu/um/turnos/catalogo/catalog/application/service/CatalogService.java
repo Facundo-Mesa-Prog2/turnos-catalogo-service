@@ -2,7 +2,6 @@ package ar.edu.um.turnos.catalogo.catalog.application.service;
 
 import ar.edu.um.turnos.catalogo.catalog.application.usecases.GetProfessionalDetailUseCase;
 import ar.edu.um.turnos.catalogo.catalog.domain.model.CatalogSyncResult;
-import ar.edu.um.turnos.catalogo.catalog.domain.model.Professional;
 import ar.edu.um.turnos.catalogo.catalog.domain.model.ProfessionalCategory;
 import ar.edu.um.turnos.catalogo.catalog.domain.model.ProfessionalWithCategory;
 import ar.edu.um.turnos.catalogo.catalog.domain.model.WeeklySchedule;
@@ -33,7 +32,7 @@ public class CatalogService {
         return listCategoriesUseCase.listCategories();
     }
 
-    public PageResult<Professional> searchProfessionals(Long categoryId, String text, PageRequest pageRequest) {
+    public PageResult<ProfessionalWithCategory> searchProfessionals(Long categoryId, String text, PageRequest pageRequest) {
         return searchProfessionalsUseCase.searchProfessionals(categoryId, text, pageRequest);
     }
 

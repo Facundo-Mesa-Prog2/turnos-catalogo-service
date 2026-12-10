@@ -1,7 +1,6 @@
 package ar.edu.um.turnos.catalogo.catalog.infrastructure.web.controller;
 
 import ar.edu.um.turnos.catalogo.catalog.application.service.CatalogService;
-import ar.edu.um.turnos.catalogo.catalog.domain.model.Professional;
 import ar.edu.um.turnos.catalogo.catalog.domain.model.ProfessionalWithCategory;
 import ar.edu.um.turnos.catalogo.catalog.domain.model.page.PageRequest;
 import ar.edu.um.turnos.catalogo.catalog.domain.model.page.PageResult;
@@ -35,9 +34,11 @@ public class ProfessionalController {
         @RequestParam(defaultValue = "20") int size
     ) {
         PageRequest pageRequest = PageRequest.builder().page(page).size(size).build();
-        PageResult<Professional> result = catalogService.searchProfessionals(categoryId, text, pageRequest);
+        PageResult<ProfessionalWithCategory> result = catalogService.searchProfessionals(categoryId, text, pageRequest);
 
-        PageResponse<ProfessionalResponse> response = mapper.toPageResponse(result, professional -> mapper.toResponse(professional, null));
+        PageResponse<ProfessionalResponse> response = mapper.toPageResponse(result, item ->
+            mapper.toResponse(item.getProfessional(), item.getCategory() != null ? item.getCategory().getName() : null)
+        );
 
         return ResponseEntity.ok(response);
     }
